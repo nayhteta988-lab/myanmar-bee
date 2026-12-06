@@ -28,7 +28,18 @@ jobs:
           fi
           PROJECT_DIR=$(dirname "$PROJECT_FILE")
           cp -a "$PROJECT_DIR"/. .
-
+      - name: Fix home screen Dart syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("lib/screens/home_screen.dart")
+          s = p.read_text()
+          old = "style: TextStyle(color: Colors.white))]),"
+          new = "style: TextStyle(color: Colors.white))])),"
+          if old not in s:
+              raise SystemExit("Syntax pattern not found")
+          p.write_text(s.replace(old, new, 1))
+          PY
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
