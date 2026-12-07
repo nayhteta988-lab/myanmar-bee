@@ -1,4 +1,6 @@
-
+      - name: Build APK
+        environment: https://ehqrcbyqvignoijowiet.supabase.co
+        env:
 name: Build Myanmar Bee APK
 
 on:
