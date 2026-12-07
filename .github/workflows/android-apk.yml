@@ -1,6 +1,4 @@
-      - name: Build APK
-        environment: https://ehqrcbyqvignoijowiet.supabase.co
-        env:
+
 name: Build Myanmar Bee APK
 
 on:
@@ -14,6 +12,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: https://ehqrcbyqvignoijowiet.supabase.co
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,11 +60,13 @@ jobs:
           if [ ! -d android ]; then
             flutter create --platforms=android --project-name myanmar_bee .
           fi
+
       - name: Ensure Android network permissions
         run: |
           MANIFEST=android/app/src/main/AndroidManifest.xml
           grep -q 'android.permission.INTERNET' "$MANIFEST" || sed -i '/<manifest/a\    <uses-permission android:name="android.permission.INTERNET"/>' "$MANIFEST"
           grep -q 'android.permission.ACCESS_NETWORK_STATE' "$MANIFEST" || sed -i '/<manifest/a\    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>' "$MANIFEST"
+
       - name: Install dependencies
         run: flutter pub get
 
