@@ -20,7 +20,12 @@ jobs:
       - name: Extract ZIP source
         run: |
           mkdir -p "$RUNNER_TEMP/bee-source"
-          unzip -q myanmar_bee_all_in_one_repo_update.zip -d "$RUNNER_TEMP/bee-source"
+          ZIP_FILE=$(find . -maxdepth 1 -type f -name '*.zip' -print -quit)
+if [ -z "$ZIP_FILE" ]; then
+  echo "No source ZIP found"
+  exit 1
+fi
+unzip -q "$ZIP_FILE" -d "$RUNNER_TEMP/bee-source"
           PROJECT_FILE=$(find "$RUNNER_TEMP/bee-source" -name pubspec.yaml -print -quit)
           if [ -z "$PROJECT_FILE" ]; then
             echo "pubspec.yaml not found in ZIP"
